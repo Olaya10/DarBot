@@ -1,0 +1,1738 @@
+=== backend/src/main/java/com/darbot/galeria/entity/GalleryItem.java ===
+package com.darbot.galeria.entity;
+
+import jakarta.persistence.*;
+import java.time.LocalDateTime;
+
+@Entity
+@Table(name = "gallery_items")
+public class GalleryItem {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(length = 255)
+    private String titulo;
+
+    @Column(length = 255)
+    private String descripcion;
+
+    @Column(name = "url_imagen", length = 255)
+    private String urlImagen;
+
+    @Column(length = 30)
+    private String categoria = "academico";
+
+    @Column(nullable = false)
+    private Integer orden = 0;
+
+    @Column(nullable = false)
+    private Boolean activo = true;
+
+    @Column(nullable = false)
+    private Boolean destacado = false;
+
+    private LocalDateTime fecha;
+
+    @Column(name = "fecha_creacion", updatable = false)
+    private LocalDateTime fechaCreacion;
+
+    @Column(name = "fecha_actualizacion")
+    private LocalDateTime fechaActualizacion;
+
+    @PrePersist
+    protected void onCreate() {
+        this.fechaCreacion = LocalDateTime.now();
+        this.fechaActualizacion = LocalDateTime.now();
+        if (this.fecha == null) {
+            this.fecha = LocalDateTime.now();
+        }
+    }
+
+    @PreUpdate
+    protected void onUpdate() {
+        this.fechaActualizacion = LocalDateTime.now();
+    }
+
+    // Getters and Setters
+    public Long getId() { return id; }
+    public void setId(Long id) { this.id = id; }
+    public String getTitulo() { return titulo; }
+    public void setTitulo(String titulo) { this.titulo = titulo; }
+    public String getDescripcion() { return descripcion; }
+    public void setDescripcion(String descripcion) { this.descripcion = descripcion; }
+    public String getUrlImagen() { return urlImagen; }
+    public void setUrlImagen(String urlImagen) { this.urlImagen = urlImagen; }
+    public String getCategoria() { return categoria; }
+    public void setCategoria(String categoria) { this.categoria = categoria; }
+    public Integer getOrden() { return orden; }
+    public void setOrden(Integer orden) { this.orden = orden; }
+    public Boolean getActivo() { return activo; }
+    public void setActivo(Boolean activo) { this.activo = activo; }
+    public Boolean getDestacado() { return destacado; }
+    public void setDestacado(Boolean destacado) { this.destacado = destacado; }
+    public LocalDateTime getFecha() { return fecha; }
+    public void setFecha(LocalDateTime fecha) { this.fecha = fecha; }
+    public LocalDateTime getFechaCreacion() { return fechaCreacion; }
+    public void setFechaCreacion(LocalDateTime fechaCreacion) { this.fechaCreacion = fechaCreacion; }
+    public LocalDateTime getFechaActualizacion() { return fechaActualizacion; }
+    public void setFechaActualizacion(LocalDateTime fechaActualizacion) { this.fechaActualizacion = fechaActualizacion; }
+}
+=== backend/src/main/java/com/darbot/institucional/entity/Area.java ===
+package com.darbot.institucional.entity;
+
+import jakarta.persistence.*;
+import lombok.Data;
+
+import java.time.LocalDateTime;
+
+@Data
+@Entity
+@Table(name = "areas")
+public class Area {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(nullable = false, length = 100)
+    private String nombre; // Ej: Rectoría, Coordinación, Secretaría
+
+    @Column(columnDefinition = "TEXT")
+    private String descripcion;
+
+    @Column(nullable = false)
+    private Boolean activo = true;
+
+    @Column(name = "fecha_creacion", updatable = false)
+    private LocalDateTime fechaCreacion;
+
+    @Column(name = "fecha_actualizacion")
+    private LocalDateTime fechaActualizacion;
+
+    @PrePersist
+    protected void onCreate() {
+        this.fechaCreacion = LocalDateTime.now();
+        this.fechaActualizacion = LocalDateTime.now();
+    }
+
+    @PreUpdate
+    protected void onUpdate() {
+        this.fechaActualizacion = LocalDateTime.now();
+    }
+}=== backend/src/main/java/com/darbot/institucional/entity/Contacto.java ===
+package com.darbot.institucional.entity;
+
+import jakarta.persistence.*;
+import lombok.Data;
+
+import java.time.LocalDateTime;
+
+@Data
+@Entity
+@Table(name = "contactos")
+public class Contacto {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @ManyToOne(fetch = FetchType.EAGER)
+    @JoinColumn(name = "area_id", nullable = false)
+    private Area area;
+
+    @Column(nullable = false, length = 50)
+    private String tipo; // Ej: Telefono, Correo, Horario
+
+    @Column(nullable = false, length = 255)
+    private String valor; // El dato en sí (ej: 3001234567 o sec@colegio.edu.co)
+
+    @Column(length = 255)
+    private String descripcion; // Detalle adicional
+
+    @Column(nullable = false)
+    private Boolean activo = true;
+
+    @Column(name = "fecha_creacion", updatable = false)
+    private LocalDateTime fechaCreacion;
+
+    @Column(name = "fecha_actualizacion")
+    private LocalDateTime fechaActualizacion;
+
+    @PrePersist
+    protected void onCreate() {
+        this.fechaCreacion = LocalDateTime.now();
+        this.fechaActualizacion = LocalDateTime.now();
+    }
+
+    @PreUpdate
+    protected void onUpdate() {
+        this.fechaActualizacion = LocalDateTime.now();
+    }
+}=== backend/src/main/java/com/darbot/institucional/entity/InformacionInstitucional.java ===
+package com.darbot.institucional.entity;
+
+import jakarta.persistence.*;
+import lombok.Data;
+
+import java.time.LocalDateTime;
+
+@Data
+@Entity
+@Table(name = "informacion_institucional")
+public class InformacionInstitucional {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(nullable = false, length = 200)
+    private String nombre;
+
+    @Column(columnDefinition = "TEXT")
+    private String descripcion;
+
+    @Column(columnDefinition = "TEXT")
+    private String historia;
+
+    @Column(columnDefinition = "TEXT")
+    private String mision;
+
+    @Column(columnDefinition = "TEXT")
+    private String vision;
+
+    @Column(columnDefinition = "TEXT")
+    private String valores;
+
+    @Column(columnDefinition = "TEXT")
+    private String filosofia;
+
+    @Column(name = "logo_url", length = 255)
+    private String logoUrl;
+
+    @Column(name = "nombre_institucion", length = 200)
+    private String nombreInstitucion;
+
+    @Column(name = "telefono_general", length = 50)
+    private String telefonoGeneral;
+
+    @Column(name = "correo_general", length = 100)
+    private String correoGeneral;
+
+    @Column(name = "sitio_web", length = 200)
+    private String sitioWeb;
+
+    @Column(name = "fecha_creacion", updatable = false)
+    private LocalDateTime fechaCreacion;
+
+    @Column(name = "fecha_actualizacion")
+    private LocalDateTime fechaActualizacion;
+
+    @PrePersist
+    protected void onCreate() {
+        this.fechaCreacion = LocalDateTime.now();
+        this.fechaActualizacion = LocalDateTime.now();
+    }
+
+    @PreUpdate
+    protected void onUpdate() {
+        this.fechaActualizacion = LocalDateTime.now();
+    }
+}
+=== backend/src/main/java/com/darbot/institucional/entity/Servicio.java ===
+package com.darbot.institucional.entity;
+
+import jakarta.persistence.*;
+import lombok.Data;
+
+import java.time.LocalDateTime;
+
+@Data
+@Entity
+@Table(name = "servicios")
+public class Servicio {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(nullable = false, length = 100)
+    private String nombre;
+
+    @Column(columnDefinition = "TEXT")
+    private String descripcion;
+
+    @Column(length = 100)
+    private String horario;
+
+    @Column(length = 50)
+    private String icono;
+
+    @Column(nullable = false)
+    private Integer orden = 0;
+
+    @Column(nullable = false)
+    private Boolean activo = true;
+
+    @Column(name = "fecha_creacion", updatable = false)
+    private LocalDateTime fechaCreacion;
+
+    @Column(name = "fecha_actualizacion")
+    private LocalDateTime fechaActualizacion;
+
+    @PrePersist
+    protected void onCreate() {
+        this.fechaCreacion = LocalDateTime.now();
+        this.fechaActualizacion = LocalDateTime.now();
+    }
+
+    @PreUpdate
+    protected void onUpdate() {
+        this.fechaActualizacion = LocalDateTime.now();
+    }
+}
+=== backend/src/main/java/com/darbot/institucional/entity/Sede.java ===
+package com.darbot.institucional.entity;
+
+import jakarta.persistence.*;
+import lombok.Data;
+
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
+
+@Data
+@Entity
+@Table(name = "sedes")
+public class Sede {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(nullable = false, length = 100)
+    private String nombre;
+
+    @Column(nullable = false, length = 200)
+    private String direccion;
+
+    @Column(length = 50)
+    private String telefono;
+
+    @Column(length = 100)
+    private String jornada; // Ej: Mañana, Tarde, Única
+
+    @Column(columnDefinition = "TEXT")
+    private String descripcion;
+
+    @Column(name = "horario_atencion", length = 200)
+    private String horarioAtencion;
+
+    @Column(precision = 10, scale = 8)
+    private BigDecimal latitud;
+
+    @Column(precision = 11, scale = 8)
+    private BigDecimal longitud;
+
+    @Column(nullable = false)
+    private Boolean activa = true;
+
+    @Column(name = "fecha_creacion", updatable = false)
+    private LocalDateTime fechaCreacion;
+
+    @Column(name = "fecha_actualizacion")
+    private LocalDateTime fechaActualizacion;
+
+    @PrePersist
+    protected void onCreate() {
+        this.fechaCreacion = LocalDateTime.now();
+        this.fechaActualizacion = LocalDateTime.now();
+    }
+
+    @PreUpdate
+    protected void onUpdate() {
+        this.fechaActualizacion = LocalDateTime.now();
+    }
+}=== backend/src/main/java/com/darbot/contenidos/entity/Evento.java ===
+package com.darbot.contenidos.entity;
+
+import jakarta.persistence.*;
+import lombok.Data;
+import java.time.LocalDate;
+import java.time.LocalTime;
+import java.time.LocalDateTime;
+
+@Data
+@Entity
+@Table(name = "eventos")
+public class Evento {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(nullable = false, length = 200)
+    private String titulo;
+
+    @Column(columnDefinition = "TEXT")
+    private String descripcion;
+
+    @Column(nullable = false)
+    private LocalDate fecha;
+
+    @Column(name = "hora_inicio")
+    private LocalTime horaInicio;
+
+    @Column(name = "hora_fin")
+    private LocalTime horaFin;
+
+    @Column(length = 200)
+    private String lugar;
+
+    @Column(length = 20)
+    private String estado = "PROGRAMADO"; // PROGRAMADO, CANCELADO, REALIZADO
+
+    @Column(name = "fecha_creacion", updatable = false)
+    private LocalDateTime fechaCreacion;
+
+    @Column(name = "fecha_actualizacion")
+    private LocalDateTime fechaActualizacion;
+
+    @PrePersist
+    protected void onCreate() {
+        this.fechaCreacion = LocalDateTime.now();
+        this.fechaActualizacion = LocalDateTime.now();
+    }
+
+    @PreUpdate
+    protected void onUpdate() {
+        this.fechaActualizacion = LocalDateTime.now();
+    }
+}=== backend/src/main/java/com/darbot/contenidos/entity/Documento.java ===
+package com.darbot.contenidos.entity;
+
+import jakarta.persistence.*;
+import lombok.Data;
+import java.time.LocalDateTime;
+
+@Data
+@Entity
+@Table(name = "documentos")
+public class Documento {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(nullable = false, length = 200)
+    private String titulo;
+
+    @Column(columnDefinition = "TEXT")
+    private String descripcion;
+
+    @Column(name = "nombre_archivo", nullable = false, length = 255)
+    private String nombreArchivo;
+
+    @Column(name = "ruta_archivo", nullable = false, length = 255)
+    private String rutaArchivo;
+
+    @Column(length = 50)
+    private String tipo; // Ej: Manual, Circular, Formato, PEI
+
+    @Column(name = "fecha_publicacion")
+    private LocalDateTime fechaPublicacion;
+
+    @Column(length = 20)
+    private String estado = "ACTIVO"; // ACTIVO, INACTIVO
+
+    @Column(name = "fecha_creacion", updatable = false)
+    private LocalDateTime fechaCreacion;
+
+    @Column(name = "fecha_actualizacion")
+    private LocalDateTime fechaActualizacion;
+
+    @PrePersist
+    protected void onCreate() {
+        this.fechaCreacion = LocalDateTime.now();
+        this.fechaActualizacion = LocalDateTime.now();
+        if (this.fechaPublicacion == null) {
+            this.fechaPublicacion = LocalDateTime.now();
+        }
+    }
+
+    @PreUpdate
+    protected void onUpdate() {
+        this.fechaActualizacion = LocalDateTime.now();
+    }
+}=== backend/src/main/java/com/darbot/contenidos/entity/Noticia.java ===
+package com.darbot.contenidos.entity;
+
+import com.darbot.usuarios.entity.Usuario;
+import jakarta.persistence.*;
+import lombok.Data;
+import java.time.LocalDateTime;
+
+@Data
+@Entity
+@Table(name = "noticias")
+public class Noticia {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(nullable = false, length = 200)
+    private String titulo;
+
+    @Column(columnDefinition = "TEXT")
+    private String resumen;
+
+    @Column(nullable = false, columnDefinition = "TEXT")
+    private String contenido;
+
+    @Column(name = "imagen_url", length = 255)
+    private String imagenUrl;
+
+    @Column(name = "fecha_publicacion")
+    private LocalDateTime fechaPublicacion;
+
+    @ManyToOne(fetch = FetchType.EAGER)
+    @JoinColumn(name = "autor_id")
+    private Usuario autor;
+
+    @Column(length = 20)
+    private String estado = "BORRADOR"; // BORRADOR, PUBLICADA
+
+    @Column(name = "fecha_creacion", updatable = false)
+    private LocalDateTime fechaCreacion;
+
+    @Column(name = "fecha_actualizacion")
+    private LocalDateTime fechaActualizacion;
+
+    @PrePersist
+    protected void onCreate() {
+        this.fechaCreacion = LocalDateTime.now();
+        this.fechaActualizacion = LocalDateTime.now();
+        if (this.fechaPublicacion == null && "PUBLICADA".equals(this.estado)) {
+            this.fechaPublicacion = LocalDateTime.now();
+        }
+    }
+
+    @PreUpdate
+    protected void onUpdate() {
+        this.fechaActualizacion = LocalDateTime.now();
+    }
+}=== backend/src/main/java/com/darbot/publico/entity/EquipoDirectivo.java ===
+package com.darbot.publico.entity;
+
+import jakarta.persistence.*;
+import lombok.Data;
+
+import java.time.LocalDateTime;
+
+@Data
+@Entity
+@Table(name = "equipo_directivo")
+public class EquipoDirectivo {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(nullable = false, length = 200)
+    private String nombre;
+
+    @Column(nullable = false, length = 150)
+    private String cargo;
+
+    @Column(name = "foto_url", length = 255)
+    private String fotoUrl;
+
+    @Column(nullable = false)
+    private Integer orden = 0;
+
+    @Column(nullable = false)
+    private Boolean activo = true;
+
+    @Column(name = "fecha_creacion", updatable = false)
+    private LocalDateTime fechaCreacion;
+
+    @Column(name = "fecha_actualizacion")
+    private LocalDateTime fechaActualizacion;
+
+    @PrePersist
+    protected void onCreate() {
+        this.fechaCreacion = LocalDateTime.now();
+        this.fechaActualizacion = LocalDateTime.now();
+    }
+
+    @PreUpdate
+    protected void onUpdate() {
+        this.fechaActualizacion = LocalDateTime.now();
+    }
+}
+=== backend/src/main/java/com/darbot/publico/entity/ConfiguracionSitio.java ===
+package com.darbot.publico.entity;
+
+import jakarta.persistence.*;
+import lombok.Data;
+
+import java.time.LocalDateTime;
+
+@Data
+@Entity
+@Table(name = "configuracion_sitio")
+public class ConfiguracionSitio {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(nullable = false, unique = true, length = 100)
+    private String clave;
+
+    @Column(columnDefinition = "TEXT")
+    private String valor;
+
+    @Column(nullable = false, length = 30)
+    private String tipo = "string";
+
+    @Column(nullable = false)
+    private Boolean activo = true;
+
+    @Column(name = "fecha_creacion", updatable = false)
+    private LocalDateTime fechaCreacion;
+
+    @Column(name = "fecha_actualizacion")
+    private LocalDateTime fechaActualizacion;
+
+    @PrePersist
+    protected void onCreate() {
+        this.fechaCreacion = LocalDateTime.now();
+        this.fechaActualizacion = LocalDateTime.now();
+    }
+
+    @PreUpdate
+    protected void onUpdate() {
+        this.fechaActualizacion = LocalDateTime.now();
+    }
+}
+=== backend/src/main/java/com/darbot/publico/entity/RequisitoMatriculaItem.java ===
+package com.darbot.publico.entity;
+
+import jakarta.persistence.*;
+import lombok.Data;
+
+import java.time.LocalDateTime;
+
+@Data
+@Entity
+@Table(name = "requisitos_matricula_item",
+       uniqueConstraints = @UniqueConstraint(columnNames = {"requisito_id", "texto"}))
+public class RequisitoMatriculaItem {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "requisito_id", nullable = false)
+    private RequisitoMatricula requisitoMatricula;
+
+    @Column(nullable = false, columnDefinition = "TEXT")
+    private String texto;
+
+    @Column(nullable = false)
+    private Integer orden = 0;
+
+    @Column(nullable = false)
+    private Boolean activo = true;
+
+    @Column(name = "fecha_creacion", updatable = false)
+    private LocalDateTime fechaCreacion;
+
+    @Column(name = "fecha_actualizacion")
+    private LocalDateTime fechaActualizacion;
+
+    @PrePersist
+    protected void onCreate() {
+        this.fechaCreacion = LocalDateTime.now();
+        this.fechaActualizacion = LocalDateTime.now();
+    }
+
+    @PreUpdate
+    protected void onUpdate() {
+        this.fechaActualizacion = LocalDateTime.now();
+    }
+}
+=== backend/src/main/java/com/darbot/publico/entity/OfertaAcademica.java ===
+package com.darbot.publico.entity;
+
+import jakarta.persistence.*;
+import lombok.Data;
+
+import java.time.LocalDateTime;
+
+@Data
+@Entity
+@Table(name = "oferta_academica")
+public class OfertaAcademica {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(nullable = false, length = 150)
+    private String nombre;
+
+    @Column(nullable = false, unique = true, length = 100)
+    private String slug;
+
+    @Column(columnDefinition = "TEXT")
+    private String descripcion;
+
+    @Column(nullable = false, length = 50)
+    private String nivel;
+
+    @Column(length = 80)
+    private String icono;
+
+    @Column(nullable = false)
+    private Integer orden = 0;
+
+    @Column(nullable = false)
+    private Boolean activo = true;
+
+    @Column(name = "fecha_creacion", updatable = false)
+    private LocalDateTime fechaCreacion;
+
+    @Column(name = "fecha_actualizacion")
+    private LocalDateTime fechaActualizacion;
+
+    @PrePersist
+    protected void onCreate() {
+        this.fechaCreacion = LocalDateTime.now();
+        this.fechaActualizacion = LocalDateTime.now();
+    }
+
+    @PreUpdate
+    protected void onUpdate() {
+        this.fechaActualizacion = LocalDateTime.now();
+    }
+}
+=== backend/src/main/java/com/darbot/publico/entity/Estadistica.java ===
+package com.darbot.publico.entity;
+
+import jakarta.persistence.*;
+import lombok.Data;
+
+import java.time.LocalDateTime;
+
+@Data
+@Entity
+@Table(name = "estadisticas")
+public class Estadistica {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(nullable = false, length = 100)
+    private String label;
+
+    @Column(nullable = false)
+    private Integer value;
+
+    @Column(length = 10)
+    private String sufijo = "";
+
+    @Column(length = 50)
+    private String icono;
+
+    @Column(nullable = false)
+    private Integer orden = 0;
+
+    @Column(nullable = false)
+    private Boolean activo = true;
+
+    @Column(name = "fecha_creacion", updatable = false)
+    private LocalDateTime fechaCreacion;
+
+    @Column(name = "fecha_actualizacion")
+    private LocalDateTime fechaActualizacion;
+
+    @PrePersist
+    protected void onCreate() {
+        this.fechaCreacion = LocalDateTime.now();
+        this.fechaActualizacion = LocalDateTime.now();
+    }
+
+    @PreUpdate
+    protected void onUpdate() {
+        this.fechaActualizacion = LocalDateTime.now();
+    }
+}=== backend/src/main/java/com/darbot/publico/entity/Preinscripcion.java ===
+package com.darbot.publico.entity;
+
+import jakarta.persistence.*;
+import lombok.Data;
+
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+
+@Data
+@Entity
+@Table(name = "preinscripciones")
+public class Preinscripcion {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(nullable = false, length = 150)
+    private String nombres;
+
+    @Column(nullable = false, length = 150)
+    private String apellidos;
+
+    @Column(name = "tipo_documento", nullable = false, length = 30)
+    private String tipoDocumento;
+
+    @Column(name = "numero_documento", nullable = false, length = 50)
+    private String numeroDocumento;
+
+    @Column(name = "fecha_nacimiento")
+    private LocalDate fechaNacimiento;
+
+    @Column(length = 150)
+    private String email;
+
+    @Column(length = 50)
+    private String telefono;
+
+    @Column(name = "nivel_interes", nullable = false, length = 50)
+    private String nivelInteres;
+
+    @Column(length = 80)
+    private String sede;
+
+    @Column(columnDefinition = "TEXT")
+    private String observaciones;
+
+    @Column(nullable = false, length = 30)
+    private String estado = "pendiente";
+
+    @Column(name = "fecha_creacion", updatable = false)
+    private LocalDateTime fechaCreacion;
+
+    @Column(name = "fecha_actualizacion")
+    private LocalDateTime fechaActualizacion;
+
+    @PrePersist
+    protected void onCreate() {
+        this.fechaCreacion = LocalDateTime.now();
+        this.fechaActualizacion = LocalDateTime.now();
+    }
+
+    @PreUpdate
+    protected void onUpdate() {
+        this.fechaActualizacion = LocalDateTime.now();
+    }
+}
+=== backend/src/main/java/com/darbot/publico/entity/Galeria.java ===
+package com.darbot.publico.entity;
+
+import jakarta.persistence.*;
+import lombok.Data;
+
+import java.time.LocalDateTime;
+
+@Data
+@Entity
+@Table(name = "galeria")
+public class Galeria {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(nullable = false, length = 200)
+    private String titulo;
+
+    @Column(columnDefinition = "TEXT")
+    private String descripcion;
+
+    @Column(nullable = false, length = 30)
+    private String categoria;
+
+    @Column(name = "imagen_url", nullable = false, length = 255)
+    private String imagenUrl;
+
+    @Column(nullable = false)
+    private Integer orden = 0;
+
+    @Column(nullable = false)
+    private Boolean activo = true;
+
+    @Column(nullable = false)
+    private Boolean destacado = false;
+
+    @Column(name = "fecha_creacion", updatable = false)
+    private LocalDateTime fechaCreacion;
+
+    @Column(name = "fecha_actualizacion")
+    private LocalDateTime fechaActualizacion;
+
+    @PrePersist
+    protected void onCreate() {
+        this.fechaCreacion = LocalDateTime.now();
+        this.fechaActualizacion = LocalDateTime.now();
+    }
+
+    @PreUpdate
+    protected void onUpdate() {
+        this.fechaActualizacion = LocalDateTime.now();
+    }
+}
+=== backend/src/main/java/com/darbot/publico/entity/ValorInstitucional.java ===
+package com.darbot.publico.entity;
+
+import jakarta.persistence.*;
+import lombok.Data;
+
+import java.time.LocalDateTime;
+
+@Data
+@Entity
+@Table(name = "valores_institucionales")
+public class ValorInstitucional {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(nullable = false, length = 50)
+    private String icono;
+
+    @Column(nullable = false, length = 100)
+    private String titulo;
+
+    @Column(length = 255)
+    private String descripcion;
+
+    @Column(nullable = false)
+    private Integer orden = 0;
+
+    @Column(nullable = false)
+    private Boolean activo = true;
+
+    @Column(name = "fecha_creacion", updatable = false)
+    private LocalDateTime fechaCreacion;
+
+    @Column(name = "fecha_actualizacion")
+    private LocalDateTime fechaActualizacion;
+
+    @PrePersist
+    protected void onCreate() {
+        this.fechaCreacion = LocalDateTime.now();
+        this.fechaActualizacion = LocalDateTime.now();
+    }
+
+    @PreUpdate
+    protected void onUpdate() {
+        this.fechaActualizacion = LocalDateTime.now();
+    }
+}
+=== backend/src/main/java/com/darbot/publico/entity/RequisitoMatricula.java ===
+package com.darbot.publico.entity;
+
+import jakarta.persistence.*;
+import lombok.Data;
+
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
+
+@Data
+@Entity
+@Table(name = "requisitos_matricula")
+public class RequisitoMatricula {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(nullable = false, length = 50)
+    private String nivel;
+
+    @Column(nullable = false, length = 200)
+    private String titulo;
+
+    @Column(columnDefinition = "TEXT")
+    private String descripcion;
+
+    @Column(nullable = false)
+    private Integer orden = 0;
+
+    @Column(nullable = false)
+    private Boolean activo = true;
+
+    @OneToMany(mappedBy = "requisitoMatricula", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<RequisitoMatriculaItem> items = new ArrayList<>();
+
+    @Column(name = "fecha_creacion", updatable = false)
+    private LocalDateTime fechaCreacion;
+
+    @Column(name = "fecha_actualizacion")
+    private LocalDateTime fechaActualizacion;
+
+    @PrePersist
+    protected void onCreate() {
+        this.fechaCreacion = LocalDateTime.now();
+        this.fechaActualizacion = LocalDateTime.now();
+    }
+
+    @PreUpdate
+    protected void onUpdate() {
+        this.fechaActualizacion = LocalDateTime.now();
+    }
+}
+=== backend/src/main/java/com/darbot/chatbot/entity/RangoFecha.java ===
+package com.darbot.chatbot.entity;
+
+import jakarta.persistence.*;
+import lombok.Data;
+
+import java.time.LocalDateTime;
+
+@Data
+@Entity
+@Table(name = "rangos_fechas")
+public class RangoFecha {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(nullable = false, unique = true, length = 50)
+    private String nombre;
+
+    @Column(columnDefinition = "TEXT")
+    private String descripcion;
+
+    @Column(name = "dias_offset")
+    private Integer diasOffset = 0;
+
+    @Column(nullable = false)
+    private Boolean activo = true;
+
+    @Column(name = "fecha_creacion", updatable = false)
+    private LocalDateTime fechaCreacion;
+
+    @PrePersist
+    protected void onCreate() {
+        this.fechaCreacion = LocalDateTime.now();
+    }
+}
+=== backend/src/main/java/com/darbot/chatbot/entity/Mensaje.java ===
+package com.darbot.chatbot.entity;
+
+import jakarta.persistence.*;
+import lombok.Data;
+import java.time.LocalDateTime;
+
+@Data
+@Entity
+@Table(name = "mensajes")
+public class Mensaje {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "conversacion_id", nullable = false)
+    private Conversacion conversacion;
+
+    @Column(nullable = false, length = 20)
+    private String tipo; // USER, BOT, SYSTEM
+
+    @Column(nullable = false, columnDefinition = "TEXT")
+    private String contenido;
+
+    @Column(name = "intencion_detectada", length = 100)
+    private String intencionDetectada;
+
+    @Column(name = "fecha")
+    private LocalDateTime fecha;
+
+    @PrePersist
+    protected void onCreate() {
+        this.fecha = LocalDateTime.now();
+    }
+}=== backend/src/main/java/com/darbot/chatbot/entity/Correccion.java ===
+package com.darbot.chatbot.entity;
+
+import jakarta.persistence.*;
+import lombok.Data;
+
+import java.time.LocalDateTime;
+
+@Data
+@Entity
+@Table(name = "correcciones")
+public class Correccion {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(nullable = false, unique = true, length = 50)
+    private String error;
+
+    @Column(nullable = false, length = 50)
+    private String correccion;
+
+    @Column(nullable = false)
+    private Boolean activa = true;
+
+    @Column(name = "fecha_creacion", updatable = false)
+    private LocalDateTime fechaCreacion;
+
+    @PrePersist
+    protected void onCreate() {
+        this.fechaCreacion = LocalDateTime.now();
+    }
+}
+=== backend/src/main/java/com/darbot/chatbot/entity/ContextoConversacion.java ===
+package com.darbot.chatbot.entity;
+
+import jakarta.persistence.*;
+import lombok.Data;
+import java.time.LocalDateTime;
+
+@Data
+@Entity
+@Table(name = "contexto_conversacion")
+public class ContextoConversacion {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "conversacion_id", nullable = false)
+    private Conversacion conversacion;
+
+    @Column(name = "ultima_intencion", length = 100)
+    private String ultimaIntencion;
+
+    @Column(name = "ultima_entidad", length = 255)
+    private String ultimaEntidad; // ID o nombre de la entidad consultada
+
+    @Column(name = "ultima_pregunta", columnDefinition = "TEXT")
+    private String ultimaPregunta;
+
+    @Column(name = "ultima_respuesta", columnDefinition = "TEXT")
+    private String ultimaRespuesta;
+
+    @Column(name = "fecha_actualizacion")
+    private LocalDateTime fechaActualizacion;
+
+    @PreUpdate
+    protected void onUpdate() {
+        this.fechaActualizacion = LocalDateTime.now();
+    }
+}=== backend/src/main/java/com/darbot/chatbot/entity/IndicadorContexto.java ===
+package com.darbot.chatbot.entity;
+
+import jakarta.persistence.*;
+import lombok.Data;
+
+import java.time.LocalDateTime;
+
+@Data
+@Entity
+@Table(name = "indicadores_contexto")
+public class IndicadorContexto {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(nullable = false, unique = true, length = 100)
+    private String indicador;
+
+    @Column(length = 50)
+    private String tipo = "CONTEXTO";
+
+    @Column(nullable = false)
+    private Integer prioridad = 0;
+
+    @Column(nullable = false)
+    private Boolean activa = true;
+
+    @Column(name = "fecha_creacion", updatable = false)
+    private LocalDateTime fechaCreacion;
+
+    @PrePersist
+    protected void onCreate() {
+        this.fechaCreacion = LocalDateTime.now();
+    }
+}=== backend/src/main/java/com/darbot/chatbot/entity/FeedbackChatbot.java ===
+package com.darbot.chatbot.entity;
+
+import jakarta.persistence.*;
+import lombok.Data;
+
+import java.time.LocalDateTime;
+
+@Data
+@Entity
+@Table(name = "feedback_chatbot")
+public class FeedbackChatbot {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "mensaje_id")
+    private Mensaje mensaje;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "conversacion_id")
+    private Conversacion conversacion;
+
+    @Column(name = "usuario_id")
+    private Long usuarioId;
+
+    @Column(nullable = false)
+    private Integer calificacion; // 1 = útil, -1 = no útil
+
+    @Column(columnDefinition = "TEXT")
+    private String comentario;
+
+    @Column(length = 50)
+    private String ip;
+
+    @Column(name = "user_agent", columnDefinition = "TEXT")
+    private String userAgent;
+
+    @Column(name = "fecha_creacion", updatable = false)
+    private LocalDateTime fechaCreacion;
+
+    @PrePersist
+    protected void onCreate() {
+        this.fechaCreacion = LocalDateTime.now();
+    }
+}
+=== backend/src/main/java/com/darbot/chatbot/entity/Conversacion.java ===
+package com.darbot.chatbot.entity;
+
+import com.darbot.usuarios.entity.Usuario;
+import jakarta.persistence.*;
+import lombok.Data;
+import java.time.LocalDateTime;
+
+@Data
+@Entity
+@Table(name = "conversaciones")
+public class Conversacion {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(name = "session_id", nullable = false, unique = true, length = 255)
+    private String sessionId;
+
+    @Column(name = "fecha_inicio")
+    private LocalDateTime fechaInicio;
+
+    @Column(name = "fecha_fin")
+    private LocalDateTime fechaFin;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "usuario_id")
+    private Usuario usuario; // Opcional, por si el usuario está logueado
+
+    @Column(length = 20)
+    private String estado = "ACTIVA"; // ACTIVA, CERRADA
+
+    @PrePersist
+    protected void onCreate() {
+        this.fechaInicio = LocalDateTime.now();
+    }
+}=== backend/src/main/java/com/darbot/chatbot/entity/PreguntaSinRespuesta.java ===
+package com.darbot.chatbot.entity;
+
+import jakarta.persistence.*;
+import lombok.Data;
+import java.time.LocalDateTime;
+
+@Data
+@Entity
+@Table(name = "preguntas_sin_respuesta")
+public class PreguntaSinRespuesta {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(nullable = false, columnDefinition = "TEXT")
+    private String pregunta;
+
+    @Column(name = "fecha")
+    private LocalDateTime fecha;
+
+    @Column(name = "intento_intencion", length = 100)
+    private String intentoIntencion;
+
+    @Column(nullable = false)
+    private Boolean resuelta = false;
+
+    @PrePersist
+    protected void onCreate() {
+        this.fecha = LocalDateTime.now();
+    }
+}=== backend/src/main/java/com/darbot/chatbot/entity/Negacion.java ===
+package com.darbot.chatbot.entity;
+
+import jakarta.persistence.*;
+import lombok.Data;
+
+import java.time.LocalDateTime;
+
+@Data
+@Entity
+@Table(name = "negaciones")
+public class Negacion {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(nullable = false, length = 50)
+    private String palabra; // no, sin, excepto, etc.
+
+    @Column(length = 50)
+    private String tipo; // DIRECTA, IMPLICITA, EXCEPCION
+
+    @Column(nullable = false)
+    private Boolean activa = true;
+
+    @Column(name = "fecha_creacion", updatable = false)
+    private LocalDateTime fechaCreacion;
+
+    @PrePersist
+    protected void onCreate() {
+        this.fechaCreacion = LocalDateTime.now();
+    }
+}
+=== backend/src/main/java/com/darbot/chatbot/entity/Faq.java ===
+package com.darbot.chatbot.entity;
+
+import jakarta.persistence.*;
+import lombok.Data;
+import java.time.LocalDateTime;
+
+@Data
+@Entity
+@Table(name = "faqs")
+public class Faq {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(nullable = false, columnDefinition = "TEXT")
+    private String pregunta;
+
+    @Column(nullable = false, columnDefinition = "TEXT")
+    private String respuesta;
+
+    @Column(length = 100)
+    private String categoria; // Ej: Horarios, Contacto, Admisiones
+
+    @Column(nullable = false)
+    private Boolean activa = true;
+
+    @Column(name = "fecha_creacion", updatable = false)
+    private LocalDateTime fechaCreacion;
+
+    @Column(name = "fecha_actualizacion")
+    private LocalDateTime fechaActualizacion;
+
+    @PrePersist
+    protected void onCreate() {
+        this.fechaCreacion = LocalDateTime.now();
+        this.fechaActualizacion = LocalDateTime.now();
+    }
+
+    @PreUpdate
+    protected void onUpdate() {
+        this.fechaActualizacion = LocalDateTime.now();
+    }
+}=== backend/src/main/java/com/darbot/chatbot/entity/Intencion.java ===
+package com.darbot.chatbot.entity;
+
+import jakarta.persistence.*;
+import lombok.Data;
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
+
+@Data
+@Entity
+@Table(name = "intenciones")
+public class Intencion {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(nullable = false, unique = true, length = 100)
+    private String nombre; // CONSULTAR_EVENTO, CONSULTAR_NOTICIA, etc.
+
+    @Column(length = 255)
+    private String descripcion;
+
+    @Column(nullable = false)
+    private Boolean activa = true;
+
+    @Column(name = "prioridad")
+    private Integer prioridad = 0; // Mayor prioridad = se evalúa primero
+
+    @Column(name = "respuesta_por_defecto", columnDefinition = "TEXT")
+    private String respuestaPorDefecto; // Respuesta si no hay datos
+
+    @OneToMany(mappedBy = "intencion", cascade = CascadeType.ALL, fetch = FetchType.EAGER)
+    private List<PalabraClaveIntencion> palabrasClave = new ArrayList<>();
+
+    @Column(name = "fecha_creacion", updatable = false)
+    private LocalDateTime fechaCreacion;
+
+    @Column(name = "fecha_actualizacion")
+    private LocalDateTime fechaActualizacion;
+
+    @PrePersist
+    protected void onCreate() {
+        this.fechaCreacion = LocalDateTime.now();
+        this.fechaActualizacion = LocalDateTime.now();
+    }
+
+    @PreUpdate
+    protected void onUpdate() {
+        this.fechaActualizacion = LocalDateTime.now();
+    }
+}=== backend/src/main/java/com/darbot/chatbot/entity/PalabraClaveIntencion.java ===
+package com.darbot.chatbot.entity;
+
+import jakarta.persistence.*;
+import lombok.Data;
+
+@Data
+@Entity
+@Table(name = "palabras_clave_intencion")
+public class PalabraClaveIntencion {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "intencion_id", nullable = false)
+    private Intencion intencion;
+
+    @Column(nullable = false, length = 100)
+    private String palabra;
+
+    @Column(name = "es_sinonimo")
+    private Boolean esSinonimo = false;
+
+    @Column(name = "peso")
+    private Integer peso = 1; // 1-10, qué tan importante es esta palabra
+}=== backend/src/main/java/com/darbot/chatbot/entity/Sinonimo.java ===
+package com.darbot.chatbot.entity;
+
+import jakarta.persistence.*;
+import lombok.Data;
+
+import java.time.LocalDateTime;
+
+@Data
+@Entity
+@Table(name = "sinonimos")
+public class Sinonimo {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(name = "palabra_base", nullable = false, length = 100)
+    private String palabraBase;
+
+    @Column(nullable = false, length = 100)
+    private String sinonimo;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "intencion_id")
+    private Intencion intencion;
+
+    @Column(nullable = false)
+    private Boolean activa = true;
+
+    @Column(name = "fecha_creacion", updatable = false)
+    private LocalDateTime fechaCreacion;
+
+    @PrePersist
+    protected void onCreate() {
+        this.fechaCreacion = LocalDateTime.now();
+    }
+}
+=== backend/src/main/java/com/darbot/chatbot/entity/MensajeSistema.java ===
+package com.darbot.chatbot.entity;
+
+import jakarta.persistence.*;
+import lombok.Data;
+
+import java.time.LocalDateTime;
+
+@Data
+@Entity
+@Table(name = "mensajes_sistema")
+public class MensajeSistema {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(nullable = false, unique = true, length = 50)
+    private String clave;
+
+    @Column(nullable = false, columnDefinition = "TEXT")
+    private String mensaje;
+
+    @Column(length = 50)
+    private String categoria;
+
+    @Column(nullable = false)
+    private Boolean activa = true;
+
+    @Column(name = "fecha_creacion", updatable = false)
+    private LocalDateTime fechaCreacion;
+
+    @Column(name = "fecha_actualizacion")
+    private LocalDateTime fechaActualizacion;
+
+    @PrePersist
+    protected void onCreate() {
+        this.fechaCreacion = LocalDateTime.now();
+        this.fechaActualizacion = LocalDateTime.now();
+    }
+
+    @PreUpdate
+    protected void onUpdate() {
+        this.fechaActualizacion = LocalDateTime.now();
+    }
+}
+=== backend/src/main/java/com/darbot/chatbot/entity/PatronNegacion.java ===
+package com.darbot.chatbot.entity;
+
+import jakarta.persistence.*;
+import lombok.Data;
+
+import java.time.LocalDateTime;
+
+@Data
+@Entity
+@Table(name = "patrones_negacion")
+public class PatronNegacion {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(nullable = false, unique = true, length = 100)
+    private String patron;
+
+    @Column(length = 50)
+    private String tipo = "DIRECTA";
+
+    @Column(nullable = false)
+    private Integer prioridad = 0;
+
+    @Column(nullable = false)
+    private Boolean activa = true;
+
+    @Column(name = "fecha_creacion", updatable = false)
+    private LocalDateTime fechaCreacion;
+
+    @PrePersist
+    protected void onCreate() {
+        this.fechaCreacion = LocalDateTime.now();
+    }
+}
+=== backend/src/main/java/com/darbot/chatbot/entity/FraseEspecifica.java ===
+package com.darbot.chatbot.entity;
+
+import jakarta.persistence.*;
+import lombok.Data;
+import java.time.LocalDateTime;
+
+@Data
+@Entity
+@Table(name = "frases_especificas")
+public class FraseEspecifica {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(nullable = false, unique = true, columnDefinition = "TEXT")
+    private String frase;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "intencion_id", nullable = false)
+    private Intencion intencion;
+
+    @Column(nullable = false)
+    private Boolean activa = true;
+
+    @Column(nullable = false)
+    private Integer peso = 10;
+
+    @Column(name = "fecha_creacion", updatable = false)
+    private LocalDateTime fechaCreacion;
+
+    @Column(name = "fecha_actualizacion")
+    private LocalDateTime fechaActualizacion;
+
+    @PrePersist
+    protected void onCreate() {
+        this.fechaCreacion = LocalDateTime.now();
+        this.fechaActualizacion = LocalDateTime.now();
+    }
+
+    @PreUpdate
+    protected void onUpdate() {
+        this.fechaActualizacion = LocalDateTime.now();
+    }
+}=== backend/src/main/java/com/darbot/usuarios/entity/Rol.java ===
+package com.darbot.usuarios.entity;
+
+import jakarta.persistence.*;
+import lombok.Data;
+
+@Data
+@Entity
+@Table(name = "roles")
+public class Rol {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(nullable = false, unique = true, length = 50)
+    private String nombre;
+}=== backend/src/main/java/com/darbot/usuarios/entity/Usuario.java ===
+package com.darbot.usuarios.entity;
+
+import jakarta.persistence.*;
+import lombok.Data;
+import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
+import org.springframework.security.core.userdetails.UserDetails;
+
+import java.time.LocalDateTime;
+import java.util.Collection;
+import java.util.HashSet;
+import java.util.Set;
+import java.util.stream.Collectors;
+
+@Data
+@Entity
+@Table(name = "usuarios")
+public class Usuario implements UserDetails {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(unique = true)
+    private String username; // nuevo campo para compatibilidad con Spring Security
+
+    @Column(nullable = false, length = 100)
+    private String nombre;
+
+    @Column(nullable = false, length = 100)
+    private String apellido;
+
+    @Column(nullable = false, unique = true, length = 150)
+    private String correo; // se usará como email
+
+    @Column(nullable = false)
+    private String password;
+
+    @Column(nullable = false)
+    private Boolean activo = true;
+
+    @Column(name = "foto_perfil", length = 255)
+    private String fotoPerfil;
+
+    @Column(name = "fecha_creacion", updatable = false)
+    private LocalDateTime fechaCreacion;
+
+    @Column(name = "fecha_actualizacion")
+    private LocalDateTime fechaActualizacion;
+
+    @ManyToMany(fetch = FetchType.EAGER)
+    @JoinTable(
+        name = "usuario_rol",
+        joinColumns = @JoinColumn(name = "usuario_id"),
+        inverseJoinColumns = @JoinColumn(name = "rol_id")
+    )
+    private Set<Rol> roles = new HashSet<>();
+
+    @PrePersist
+    protected void onCreate() {
+        this.fechaCreacion = LocalDateTime.now();
+        this.fechaActualizacion = LocalDateTime.now();
+    }
+
+    @PreUpdate
+    protected void onUpdate() {
+        this.fechaActualizacion = LocalDateTime.now();
+    }
+
+    @Override
+    public Collection<? extends GrantedAuthority> getAuthorities() {
+        return roles.stream()
+                .map(r -> new SimpleGrantedAuthority("ROLE_" + r.getNombre()))
+                .collect(Collectors.toList());
+    }
+
+    @Override
+    public String getUsername() {
+        return username;
+    }
+
+    @Override
+    public boolean isAccountNonExpired() {
+        return activo;
+    }
+
+    @Override
+    public boolean isAccountNonLocked() {
+        return activo;
+    }
+
+    @Override
+    public boolean isCredentialsNonExpired() {
+        return activo;
+    }
+
+    @Override
+    public boolean isEnabled() {
+        return activo;
+    }
+}

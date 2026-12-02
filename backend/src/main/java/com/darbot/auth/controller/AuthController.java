@@ -32,7 +32,14 @@ public class AuthController {
                 .token(token)
                 .username(usuario.getUsername())
                 .email(usuario.getCorreo())
-                .rol(usuario.getRoles().stream().findFirst().map(r -> r.getNombre()).orElse(null))
+                .rol(usuario.getRoles().stream()
+                        .map(r -> r.getNombre())
+                        .filter("ADMIN"::equals)
+                        .findFirst()
+                        .orElseGet(() -> usuario.getRoles().stream()
+                                .map(r -> r.getNombre())
+                                .findFirst()
+                                .orElse(null)))
                 .userId(usuario.getId())
                 .build();
 

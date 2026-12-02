@@ -7,7 +7,7 @@ import org.springframework.context.annotation.Configuration;
 @Configuration
 @Getter
 public class JwtConfig {
-    @Value("${jwt.secret:change-me-to-a-strong-secret-32-plus-chars}")
+    @Value("${jwt.secret:darbot-local-development-secret-key-2026!}")
     private String secret;
 
     @Value("${jwt.expiration:86400000}")

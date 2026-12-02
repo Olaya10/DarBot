@@ -1,0 +1,871 @@
+=== PWD ===
+/home/migue/DarBot
+
+=== TREE BACKEND ===
+backend/src/main/java/com/darbot/auth/controller/AuthController.java
+backend/src/main/java/com/darbot/auth/dto/LoginRequest.java
+backend/src/main/java/com/darbot/auth/dto/LoginResponse.java
+backend/src/main/java/com/darbot/auth/dto/RegisterRequest.java
+backend/src/main/java/com/darbot/auth/dto/UserResponse.java
+backend/src/main/java/com/darbot/auth/security/CustomUserDetailsService.java
+backend/src/main/java/com/darbot/auth/security/JwtAuthenticationFilter.java
+backend/src/main/java/com/darbot/auth/security/JwtTokenProvider.java
+backend/src/main/java/com/darbot/auth/security/UserPrincipal.java
+backend/src/main/java/com/darbot/auth/service/AuthService.java
+backend/src/main/java/com/darbot/chatbot/controller/AdminEstadisticasChatbotController.java
+backend/src/main/java/com/darbot/chatbot/controller/CacheController.java
+backend/src/main/java/com/darbot/chatbot/controller/ChatbotAdminController.java
+backend/src/main/java/com/darbot/chatbot/controller/ChatbotController.java
+backend/src/main/java/com/darbot/chatbot/controller/ChatbotKnowledgeAdminController.java
+backend/src/main/java/com/darbot/chatbot/controller/FeedbackController.java
+backend/src/main/java/com/darbot/chatbot/controller/PreguntasSinRespuestaAdminController.java
+backend/src/main/java/com/darbot/chatbot/dto/ChatbotPreguntaRequest.java
+backend/src/main/java/com/darbot/chatbot/dto/ChatbotRespuesta.java
+backend/src/main/java/com/darbot/chatbot/dto/EstadisticasChatbotResponse.java
+backend/src/main/java/com/darbot/chatbot/dto/FeedbackRequest.java
+backend/src/main/java/com/darbot/chatbot/dto/FraseEspecificaResponse.java
+backend/src/main/java/com/darbot/chatbot/dto/IntencionAdminResponse.java
+backend/src/main/java/com/darbot/chatbot/dto/PalabraClaveResponse.java
+backend/src/main/java/com/darbot/chatbot/dto/PreguntaSinRespuestaResponse.java
+backend/src/main/java/com/darbot/chatbot/dto/ResultadoChatbot.java
+backend/src/main/java/com/darbot/chatbot/dto/SinonimoAdminResponse.java
+backend/src/main/java/com/darbot/chatbot/entity/ContextoConversacion.java
+backend/src/main/java/com/darbot/chatbot/entity/Conversacion.java
+backend/src/main/java/com/darbot/chatbot/entity/Correccion.java
+backend/src/main/java/com/darbot/chatbot/entity/Faq.java
+backend/src/main/java/com/darbot/chatbot/entity/FeedbackChatbot.java
+backend/src/main/java/com/darbot/chatbot/entity/FraseEspecifica.java
+backend/src/main/java/com/darbot/chatbot/entity/IndicadorContexto.java
+backend/src/main/java/com/darbot/chatbot/entity/Intencion.java
+backend/src/main/java/com/darbot/chatbot/entity/Mensaje.java
+backend/src/main/java/com/darbot/chatbot/entity/MensajeSistema.java
+backend/src/main/java/com/darbot/chatbot/entity/Negacion.java
+backend/src/main/java/com/darbot/chatbot/entity/PalabraClaveIntencion.java
+backend/src/main/java/com/darbot/chatbot/entity/PatronNegacion.java
+backend/src/main/java/com/darbot/chatbot/entity/PreguntaSinRespuesta.java
+backend/src/main/java/com/darbot/chatbot/entity/RangoFecha.java
+backend/src/main/java/com/darbot/chatbot/entity/Sinonimo.java
+backend/src/main/java/com/darbot/chatbot/handler/ContactoHandler.java
+backend/src/main/java/com/darbot/chatbot/handler/DocumentoHandler.java
+backend/src/main/java/com/darbot/chatbot/handler/EquipoHandler.java
+backend/src/main/java/com/darbot/chatbot/handler/EstadisticaHandler.java
+backend/src/main/java/com/darbot/chatbot/handler/EventoHandler.java
+backend/src/main/java/com/darbot/chatbot/handler/GaleriaHandler.java
+backend/src/main/java/com/darbot/chatbot/handler/HistoriaHandler.java
+backend/src/main/java/com/darbot/chatbot/handler/HorarioHandler.java
+backend/src/main/java/com/darbot/chatbot/handler/InstitucionHandler.java
+backend/src/main/java/com/darbot/chatbot/handler/IntencionHandler.java
+backend/src/main/java/com/darbot/chatbot/handler/MatriculaHandler.java
+backend/src/main/java/com/darbot/chatbot/handler/NoticiaHandler.java
+backend/src/main/java/com/darbot/chatbot/handler/OfertaAcademicaHandler.java
+backend/src/main/java/com/darbot/chatbot/handler/SaludoHandler.java
+backend/src/main/java/com/darbot/chatbot/handler/SedeHandler.java
+backend/src/main/java/com/darbot/chatbot/handler/ServicioHandler.java
+backend/src/main/java/com/darbot/chatbot/handler/ValorHandler.java
+backend/src/main/java/com/darbot/chatbot/repository/ContextoConversacionRepository.java
+backend/src/main/java/com/darbot/chatbot/repository/ConversacionRepository.java
+backend/src/main/java/com/darbot/chatbot/repository/CorreccionRepository.java
+backend/src/main/java/com/darbot/chatbot/repository/FaqRepository.java
+backend/src/main/java/com/darbot/chatbot/repository/FeedbackChatbotRepository.java
+backend/src/main/java/com/darbot/chatbot/repository/FraseEspecificaRepository.java
+backend/src/main/java/com/darbot/chatbot/repository/IndicadorContextoRepository.java
+backend/src/main/java/com/darbot/chatbot/repository/IntencionRepository.java
+backend/src/main/java/com/darbot/chatbot/repository/MensajeRepository.java
+backend/src/main/java/com/darbot/chatbot/repository/MensajeSistemaRepository.java
+backend/src/main/java/com/darbot/chatbot/repository/NegacionRepository.java
+backend/src/main/java/com/darbot/chatbot/repository/PalabraClaveIntencionRepository.java
+backend/src/main/java/com/darbot/chatbot/repository/PatronNegacionRepository.java
+backend/src/main/java/com/darbot/chatbot/repository/PreguntaSinRespuestaRepository.java
+backend/src/main/java/com/darbot/chatbot/repository/RangoFechaRepository.java
+backend/src/main/java/com/darbot/chatbot/repository/SinonimoRepository.java
+backend/src/main/java/com/darbot/chatbot/service/CacheService.java
+backend/src/main/java/com/darbot/chatbot/service/ChatbotService.java
+backend/src/main/java/com/darbot/chatbot/service/ContextoService.java
+backend/src/main/java/com/darbot/chatbot/service/FeedbackService.java
+backend/src/main/java/com/darbot/chatbot/service/IntencionService.java
+backend/src/main/java/com/darbot/chatbot/service/IntentRouterService.java
+backend/src/main/java/com/darbot/chatbot/service/PuntuacionService.java
+backend/src/main/java/com/darbot/chatbot/util/ExtractorDatos.java
+backend/src/main/java/com/darbot/chatbot/util/LenguajeUtil.java
+backend/src/main/java/com/darbot/chatbot/util/NormalizadorTexto.java
+backend/src/main/java/com/darbot/common/exception/ApiException.java
+backend/src/main/java/com/darbot/common/exception/BadRequestException.java
+backend/src/main/java/com/darbot/common/exception/ChatbotException.java
+backend/src/main/java/com/darbot/common/exception/ResourceNotFoundException.java
+backend/src/main/java/com/darbot/common/handler/GlobalExceptionHandler.java
+backend/src/main/java/com/darbot/common/service/FileStorageService.java
+backend/src/main/java/com/darbot/config/AdminUserInitializer.java
+backend/src/main/java/com/darbot/config/CacheConfig.java
+backend/src/main/java/com/darbot/config/ChatbotDataInitializer.java
+backend/src/main/java/com/darbot/config/CorsConfig.java
+backend/src/main/java/com/darbot/config/JwtConfig.java
+backend/src/main/java/com/darbot/config/PublicDataInitializer.java
+backend/src/main/java/com/darbot/config/SecurityConfig.java
+backend/src/main/java/com/darbot/config/WebConfig.java
+backend/src/main/java/com/darbot/contenidos/controller/AdminContenidoController.java
+backend/src/main/java/com/darbot/contenidos/controller/ContenidoController.java
+backend/src/main/java/com/darbot/contenidos/dto/DocumentoRequest.java
+backend/src/main/java/com/darbot/contenidos/dto/DocumentoResponse.java
+backend/src/main/java/com/darbot/contenidos/dto/EventoRequest.java
+backend/src/main/java/com/darbot/contenidos/dto/EventoResponse.java
+backend/src/main/java/com/darbot/contenidos/dto/NoticiaRequest.java
+backend/src/main/java/com/darbot/contenidos/dto/NoticiaResponse.java
+backend/src/main/java/com/darbot/contenidos/entity/Documento.java
+backend/src/main/java/com/darbot/contenidos/entity/Evento.java
+backend/src/main/java/com/darbot/contenidos/entity/Noticia.java
+backend/src/main/java/com/darbot/contenidos/repository/DocumentoRepository.java
+backend/src/main/java/com/darbot/contenidos/repository/EventoRepository.java
+backend/src/main/java/com/darbot/contenidos/repository/NoticiaRepository.java
+backend/src/main/java/com/darbot/contenidos/service/ContenidoService.java
+backend/src/main/java/com/darbot/DarbotApplication.java
+backend/src/main/java/com/darbot/galeria/controller/AdminGalleryController.java
+backend/src/main/java/com/darbot/galeria/dto/GalleryItemRequest.java
+backend/src/main/java/com/darbot/galeria/dto/GalleryItemResponse.java
+backend/src/main/java/com/darbot/galeria/entity/GalleryItem.java
+backend/src/main/java/com/darbot/galeria/repository/GalleryItemRepository.java
+backend/src/main/java/com/darbot/galeria/service/GalleryItemService.java
+backend/src/main/java/com/darbot/institucional/controller/AdminInstitucionalController.java
+backend/src/main/java/com/darbot/institucional/controller/AdminServicioController.java
+backend/src/main/java/com/darbot/institucional/controller/InstitucionalController.java
+backend/src/main/java/com/darbot/institucional/dto/AreaRequest.java
+backend/src/main/java/com/darbot/institucional/dto/AreaResponse.java
+backend/src/main/java/com/darbot/institucional/dto/ContactoRequest.java
+backend/src/main/java/com/darbot/institucional/dto/ContactoResponse.java
+backend/src/main/java/com/darbot/institucional/dto/InformacionInstitucionalRequest.java
+backend/src/main/java/com/darbot/institucional/dto/InformacionInstitucionalResponse.java
+backend/src/main/java/com/darbot/institucional/dto/SedeRequest.java
+backend/src/main/java/com/darbot/institucional/dto/SedeResponse.java
+backend/src/main/java/com/darbot/institucional/dto/ServicioRequest.java
+backend/src/main/java/com/darbot/institucional/dto/ServicioResponse.java
+backend/src/main/java/com/darbot/institucional/entity/Area.java
+backend/src/main/java/com/darbot/institucional/entity/Contacto.java
+backend/src/main/java/com/darbot/institucional/entity/InformacionInstitucional.java
+backend/src/main/java/com/darbot/institucional/entity/Sede.java
+backend/src/main/java/com/darbot/institucional/entity/Servicio.java
+backend/src/main/java/com/darbot/institucional/repository/AreaRepository.java
+backend/src/main/java/com/darbot/institucional/repository/ContactoRepository.java
+backend/src/main/java/com/darbot/institucional/repository/InformacionInstitucionalRepository.java
+backend/src/main/java/com/darbot/institucional/repository/SedeRepository.java
+backend/src/main/java/com/darbot/institucional/repository/ServicioRepository.java
+backend/src/main/java/com/darbot/institucional/service/AreaContactoService.java
+backend/src/main/java/com/darbot/institucional/service/InformacionInstitucionalService.java
+backend/src/main/java/com/darbot/institucional/service/SedeService.java
+backend/src/main/java/com/darbot/publico/controller/AdminConfiguracionController.java
+backend/src/main/java/com/darbot/publico/controller/AdminEquipoController.java
+backend/src/main/java/com/darbot/publico/controller/AdminEstadisticaController.java
+backend/src/main/java/com/darbot/publico/controller/AdminValorController.java
+backend/src/main/java/com/darbot/publico/controller/PublicContentController.java
+backend/src/main/java/com/darbot/publico/dto/EquipoDirectivoRequest.java
+backend/src/main/java/com/darbot/publico/dto/EquipoDirectivoResponse.java
+backend/src/main/java/com/darbot/publico/dto/EstadisticaRequest.java
+backend/src/main/java/com/darbot/publico/dto/EstadisticaResponse.java
+backend/src/main/java/com/darbot/publico/dto/FaqResponse.java
+backend/src/main/java/com/darbot/publico/dto/GaleriaResponse.java
+backend/src/main/java/com/darbot/publico/dto/OfertaAcademicaResponse.java
+backend/src/main/java/com/darbot/publico/dto/PreinscripcionRequest.java
+backend/src/main/java/com/darbot/publico/dto/PreinscripcionResponse.java
+backend/src/main/java/com/darbot/publico/dto/RequisitoMatriculaItemResponse.java
+backend/src/main/java/com/darbot/publico/dto/RequisitoMatriculaResponse.java
+backend/src/main/java/com/darbot/publico/dto/ValorInstitucionalRequest.java
+backend/src/main/java/com/darbot/publico/dto/ValorInstitucionalResponse.java
+backend/src/main/java/com/darbot/publico/entity/ConfiguracionSitio.java
+backend/src/main/java/com/darbot/publico/entity/EquipoDirectivo.java
+backend/src/main/java/com/darbot/publico/entity/Estadistica.java
+backend/src/main/java/com/darbot/publico/entity/Galeria.java
+backend/src/main/java/com/darbot/publico/entity/OfertaAcademica.java
+backend/src/main/java/com/darbot/publico/entity/Preinscripcion.java
+backend/src/main/java/com/darbot/publico/entity/RequisitoMatriculaItem.java
+backend/src/main/java/com/darbot/publico/entity/RequisitoMatricula.java
+backend/src/main/java/com/darbot/publico/entity/ValorInstitucional.java
+backend/src/main/java/com/darbot/publico/repository/ConfiguracionSitioRepository.java
+backend/src/main/java/com/darbot/publico/repository/EquipoDirectivoRepository.java
+backend/src/main/java/com/darbot/publico/repository/EstadisticaRepository.java
+backend/src/main/java/com/darbot/publico/repository/GaleriaRepository.java
+backend/src/main/java/com/darbot/publico/repository/OfertaAcademicaRepository.java
+backend/src/main/java/com/darbot/publico/repository/PreinscripcionRepository.java
+backend/src/main/java/com/darbot/publico/repository/RequisitoMatriculaItemRepository.java
+backend/src/main/java/com/darbot/publico/repository/RequisitoMatriculaRepository.java
+backend/src/main/java/com/darbot/publico/repository/ValorInstitucionalRepository.java
+backend/src/main/java/com/darbot/publico/service/PublicContentService.java
+backend/src/main/java/com/darbot/usuarios/controller/AdminPerfilController.java
+backend/src/main/java/com/darbot/usuarios/controller/UsuarioController.java
+backend/src/main/java/com/darbot/usuarios/dto/UsuarioActualizarRequest.java
+backend/src/main/java/com/darbot/usuarios/dto/UsuarioRegistroRequest.java
+backend/src/main/java/com/darbot/usuarios/dto/UsuarioResponse.java
+backend/src/main/java/com/darbot/usuarios/entity/Rol.java
+backend/src/main/java/com/darbot/usuarios/entity/Usuario.java
+backend/src/main/java/com/darbot/usuarios/repository/RolRepository.java
+backend/src/main/java/com/darbot/usuarios/repository/UsuarioRepository.java
+backend/src/main/java/com/darbot/usuarios/service/UsuarioService.java
+
+=== POM ===
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+	
+	<parent>
+		<groupId>org.springframework.boot</groupId>
+		<artifactId>spring-boot-starter-parent</artifactId>
+		<version>4.1.0</version>
+		<relativePath/>
+	</parent>
+	
+	<groupId>com.darbot</groupId>
+	<artifactId>darbot</artifactId>
+	<version>0.0.1-SNAPSHOT</version>
+	<name>darbot</name>
+	<description>Backend para el Chatbot Institucional DarBot</description>
+	
+	<properties>
+		<java.version>17</java.version>
+		<jjwt.version>0.11.5</jjwt.version>
+		<caffeine.version>3.1.8</caffeine.version>
+	</properties>
+	
+	<dependencies>
+		<!-- ============ SPRING BOOT STARTERS ============ -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-data-jpa</artifactId>
+		</dependency>
+		
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-web</artifactId>
+		</dependency>
+		
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-validation</artifactId>
+		</dependency>
+		
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-security</artifactId>
+		</dependency>
+		
+		<!-- ============ CACHE ============ -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-cache</artifactId>
+		</dependency>
+		
+		<dependency>
+			<groupId>com.github.ben-manes.caffeine</groupId>
+			<artifactId>caffeine</artifactId>
+			<version>${caffeine.version}</version>
+		</dependency>
+		
+		<!-- ============ JWT ============ -->
+		<dependency>
+			<groupId>io.jsonwebtoken</groupId>
+			<artifactId>jjwt-api</artifactId>
+			<version>${jjwt.version}</version>
+		</dependency>
+		
+		<dependency>
+			<groupId>io.jsonwebtoken</groupId>
+			<artifactId>jjwt-impl</artifactId>
+			<version>${jjwt.version}</version>
+			<scope>runtime</scope>
+		</dependency>
+		
+		<dependency>
+			<groupId>io.jsonwebtoken</groupId>
+			<artifactId>jjwt-jackson</artifactId>
+			<version>${jjwt.version}</version>
+			<scope>runtime</scope>
+		</dependency>
+		
+		<!-- ============ BASES DE DATOS ============ -->
+		<dependency>
+			<groupId>org.postgresql</groupId>
+			<artifactId>postgresql</artifactId>
+			<scope>runtime</scope>
+		</dependency>
+		
+		<dependency>
+			<groupId>com.h2database</groupId>
+			<artifactId>h2</artifactId>
+			<scope>runtime</scope>
+		</dependency>
+		
+		<!-- ============ UTILIDADES ============ -->
+		<dependency>
+			<groupId>org.projectlombok</groupId>
+			<artifactId>lombok</artifactId>
+			<optional>true</optional>
+		</dependency>
+		
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-devtools</artifactId>
+			<scope>runtime</scope>
+			<optional>true</optional>
+		</dependency>
+		
+		<!-- ============ TEST ============ -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-test</artifactId>
+			<scope>test</scope>
+		</dependency>
+		
+		<dependency>
+			<groupId>org.springframework.security</groupId>
+			<artifactId>spring-security-test</artifactId>
+			<scope>test</scope>
+		</dependency>
+	</dependencies>
+	
+	<build>
+		<plugins>
+			<plugin>
+				<groupId>org.springframework.boot</groupId>
+				<artifactId>spring-boot-maven-plugin</artifactId>
+				<configuration>
+					<excludes>
+						<exclude>
+							<groupId>org.projectlombok</groupId>
+							<artifactId>lombok</artifactId>
+						</exclude>
+					</excludes>
+				</configuration>
+			</plugin>
+			
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-compiler-plugin</artifactId>
+				<configuration>
+					<source>${java.version}</source>
+					<target>${java.version}</target>
+					<annotationProcessorPaths>
+						<path>
+							<groupId>org.projectlombok</groupId>
+							<artifactId>lombok</artifactId>
+							<version>${lombok.version}</version>
+						</path>
+					</annotationProcessorPaths>
+				</configuration>
+			</plugin>
+		</plugins>
+	</build>
+</project>
+=== DOCKER COMPOSE ===
+# Solo para desarrollo local. Producción corre en Render.
+services:
+  postgres_db:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata_darbot:/var/lib/postgresql/data
+
+  backend:
+    build: ./backend
+    environment:
+      SERVER_PORT: 8080
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres_db:5432/${POSTGRES_DB}
+      SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER}
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD}
+      APP_UPLOAD_DIR: /app/uploads
+    ports:
+      - "8080:8080"
+    depends_on:
+      - postgres_db
+    volumes:
+      - ./uploads-dev:/app/uploads
+
+volumes:
+  pgdata_darbot:
+=== DOCKER COMPOSE PROD ===
+services:
+  postgres_db:
+    image: postgres:15-alpine
+    container_name: darbot_postgres_container
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-darbot_db}
+      POSTGRES_USER: ${POSTGRES_USER:-darbot_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Define POSTGRES_PASSWORD para producción}
+    volumes:
+      - pgdata_darbot:/var/lib/postgresql/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build: ./backend
+    container_name: darbot_backend_container
+    ports:
+      - "${API_PORT:-8080}:8080"
+    environment:
+      SERVER_PORT: 8080
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres_db:5432/${POSTGRES_DB:-darbot_db}
+      SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER:-darbot_user}
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD}
+      SPRING_JPA_HIBERNATE_DDL_AUTO: ${SPRING_JPA_HIBERNATE_DDL_AUTO:-update}
+      JWT_SECRET: ${JWT_SECRET:?Define JWT_SECRET para producción}
+      JWT_EXPIRATION: ${JWT_EXPIRATION:-86400000}
+      APP_UPLOAD_DIR: /app/uploads
+      APP_CORS_ALLOWED_ORIGINS: ${APP_CORS_ALLOWED_ORIGINS:-http://localhost:5500,http://127.0.0.1:5500,http://localhost:8080}
+      JAVA_TOOL_OPTIONS: "-XX:MaxRAMPercentage=70 -XX:+ExitOnOutOfMemoryError"
+    volumes:
+      - ./uploads-prod:/app/uploads
+    depends_on:
+      postgres_db:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  pgdata_darbot:
+    name: darbot_pgdata_prod
+=== DOCKERFILE ===
+FROM eclipse-temurin:17-jdk-jammy AS build
+WORKDIR /app
+COPY .mvn/ .mvn
+COPY mvnw pom.xml ./
+RUN chmod +x mvnw
+RUN ./mvnw dependency:go-offline
+COPY src/ src/
+RUN ./mvnw clean package -DskipTests
+
+FROM eclipse-temurin:17-jre-jammy
+WORKDIR /app
+COPY --from=build /app/target/*.jar app.jar
+EXPOSE 8080
+ENTRYPOINT ["java", "-jar", "app.jar"]
+=== DATABASE FILES ===
+database/backups/backup_pre_seed.sql
+database/rollback_fase_1.sql
+database/rollback_fase_2.sql
+database/rollback_fase_3.sql
+database/rollback_fase_4.sql
+database/rollback_fase_5.sql
+database/scripts/01_create_public_content_tables.sql
+database/scripts/02_seed_public_content.sql
+database/scripts/03_create_contexto_indicadores.sql
+database/scripts/insertar_chatbot_datos_completos.sql
+database/seed_institucional.sql
+
+=== SQL SCRIPTS ===
+--- database/rollback_fase_1.sql ---
+BEGIN;
+
+DELETE FROM contactos
+WHERE tipo IN ('Telefono', 'Correo', 'Horario')
+AND valor IN (
+    '+57 300 000 0000',
+    'rectoria@iedtp.edu.co',
+    '+57 301 000 0001',
+    'secretaria@iedtp.edu.co',
+    'Lunes a viernes 7:30 a 12:00'
+);
+
+DELETE FROM areas
+WHERE nombre IN ('Rectoría', 'Secretaría', 'Coordinación');
+
+DELETE FROM sedes
+WHERE nombre IN ('Sede Principal', 'Sede de Atención');
+
+DELETE FROM informacion_institucional
+WHERE nombre_institucion = 'I.E. Darío Torregroza Pérez';
+
+COMMIT;
+--- database/rollback_fase_2.sql ---
+BEGIN;
+
+DELETE FROM requisitos_matricula_item
+WHERE texto IN (
+    'Registro civil de nacimiento del menor (copia)',
+    'Fotocopia de la cédula del acudiente.',
+    'Certificado o constancia de afiliación al FOSYGA/EPS.',
+    'Constancia del Sisbén.',
+    'Copia del certificado de vacunas.',
+    'Recibo de servicios públicos.',
+    'Carpeta plástica tamaño oficio con gancho.',
+    'Boletín con informe final del año anterior aprobado.',
+    'Registro civil o tarjeta de identidad.',
+    'Fotocopia de la cédula del acudiente.'
+);
+
+DELETE FROM requisitos_matricula
+WHERE nivel IN ('preescolar', 'primaria');
+
+DELETE FROM oferta_academica
+WHERE slug IN ('preescolar', 'basica-primaria', 'basica-secundaria');
+
+DELETE FROM configuracion_sitio
+WHERE clave IN (
+    'institucion_nombre',
+    'institucion_lema',
+    'direccion',
+    'telefono',
+    'email',
+    'facebook',
+    'instagram',
+    'youtube',
+    'logo_url',
+    'mapa_embed'
+);
+
+COMMIT;
+--- database/rollback_fase_3.sql ---
+BEGIN;
+
+DELETE FROM galeria
+WHERE imagen_url IN (
+    'imagenes/galeria1.jpg',
+    'imagenes/galeria2.jpg',
+    'imagenes/galeria3.jpg',
+    'imagenes/galeria-4.jpg',
+    'imagenes/galeria5.jpg',
+    'imagenes/galeria6.jpg',
+    'imagenes/galeria7.jpg',
+    'imagenes/galeria8.jpg',
+    'imagenes/galeria9.jpg',
+    'imagenes/galeria10.jpg',
+    'imagenes/galeria11.jpg',
+    'imagenes/galeria12.jpg'
+);
+
+COMMIT;
+--- database/rollback_fase_4.sql ---
+BEGIN;
+
+-- Fase 4: limpiar datos de contenido público complementario si se cargan desde el admin
+DELETE FROM noticias WHERE titulo IN (
+    'Boletín institucional',
+    'Celebración de la comunidad educativa',
+    'Jornada pedagógica'
+);
+
+DELETE FROM eventos WHERE titulo IN (
+    'Festival cultural escolar',
+    'Jornada deportiva institucional',
+    'Encuentro de familias'
+);
+
+DELETE FROM documentos WHERE nombre IN (
+    'Manual de convivencia',
+    'Cronograma académico',
+    'Formato de matrícula'
+);
+
+COMMIT;
+--- database/rollback_fase_5.sql ---
+BEGIN;
+
+-- Fase 5: limpieza general de contenido de la web pública
+DELETE FROM preinscripciones WHERE email LIKE '%@iedtp.edu.co';
+DELETE FROM configuracion_sitio WHERE clave LIKE '%institucion_%';
+DELETE FROM configuracion_sitio WHERE clave IN ('direccion', 'telefono', 'email', 'facebook', 'instagram', 'youtube', 'logo_url', 'mapa_embed');
+
+COMMIT;
+--- database/seed_institucional.sql ---
+BEGIN;
+
+-- FASE 1: Información institucional y contacto
+INSERT INTO informacion_institucional (
+    nombre,
+    descripcion,
+    historia,
+    mision,
+    vision,
+    valores,
+    filosofia,
+    logo_url,
+    nombre_institucion,
+    telefono_general,
+    correo_general,
+    sitio_web
+)
+SELECT
+    'I.E. Darío Torregroza Pérez',
+    'Institución educativa comprometida con la formación integral de niñas, niños y jóvenes.',
+    'La Institución Educativa Darío Torregroza Pérez nació con el propósito de servir a la comunidad educativa con calidad, respeto y sentido de pertenencia.',
+    'Formar personas críticas, competentes, respetuosas y comprometidas con su entorno.',
+    'Ser una institución reconocida por su excelencia académica, sentido humano y formación integral.',
+    'Respeto, responsabilidad, tolerancia, honestidad y compromiso social.',
+    'La filosofía institucional se centra en el aprendizaje significativo, la inclusión y la formación ciudadana.',
+    'imagenes/Logo IEDTP.jpeg',
+    'I.E. Darío Torregroza Pérez',
+    '+57 300 000 0000',
+    'contacto@iedtp.edu.co',
+    'https://www.iedtp.edu.co'
+WHERE NOT EXISTS (
+    SELECT 1 FROM informacion_institucional
+    WHERE nombre_institucion = 'I.E. Darío Torregroza Pérez'
+);
+
+INSERT INTO sedes (nombre, direccion, telefono, jornada, descripcion, horario_atencion, activa)
+SELECT v.nombre, v.direccion, v.telefono, v.jornada, v.descripcion, v.horario_atencion, TRUE
+FROM (
+    VALUES
+        (
+            'Sede Principal',
+            'Calle 18 # Carrera 27, Ciénaga, Magdalena',
+            '+57 300 000 0000',
+            'Mañana',
+            'Sede principal de la institución, enfocada en educación básica y media.',
+            'Lunes a viernes de 7:30 a 12:00'
+        ),
+        (
+            'Sede de Atención',
+            'Barrio El Poblado, Ciénaga, Magdalena',
+            '+57 301 000 0001',
+            'Tarde',
+            'Sede de apoyo para atención administrativa y actividades complementarias.',
+            'Lunes a viernes de 12:30 a 17:00'
+        )
+) AS v(nombre, direccion, telefono, jornada, descripcion, horario_atencion)
+WHERE NOT EXISTS (
+    SELECT 1 FROM sedes
+    WHERE nombre = v.nombre AND direccion = v.direccion
+);
+
+INSERT INTO areas (nombre, descripcion, activo)
+SELECT v.nombre, v.descripcion, TRUE
+FROM (
+    VALUES
+        ('Rectoría', 'Dirección administrativa y académica institucional.', TRUE),
+        ('Secretaría', 'Atención a padres, estudiantes y trámites institucionales.', TRUE),
+        ('Coordinación', 'Apoyo pedagógico y coordinación académica.', TRUE)
+) AS v(nombre, descripcion, activo)
+WHERE NOT EXISTS (SELECT 1 FROM areas WHERE nombre = v.nombre);
+
+INSERT INTO contactos (area_id, tipo, valor, descripcion, activo)
+SELECT a.id, v.tipo, v.valor, v.descripcion, TRUE
+FROM areas a
+CROSS JOIN (
+    VALUES
+        ('Telefono', '+57 300 000 0000', 'Línea general de la institución', 'Rectoría'),
+        ('Correo', 'rectoria@iedtp.edu.co', 'Correo institucional de rectoría', 'Rectoría'),
+        ('Telefono', '+57 301 000 0001', 'Línea de atención administrativa', 'Secretaría'),
+        ('Correo', 'secretaria@iedtp.edu.co', 'Correo de atención a padres y estudiantes', 'Secretaría'),
+        ('Horario', 'Lunes a viernes 7:30 a 12:00', 'Horario de atención presencial', 'Secretaría')
+) AS v(tipo, valor, descripcion, area_name)
+WHERE a.nombre = v.area_name
+AND NOT EXISTS (
+    SELECT 1 FROM contactos c
+    WHERE c.area_id = a.id AND c.tipo = v.tipo AND c.valor = v.valor
+);
+
+-- FASE 2: Configuración general del sitio y oferta académica
+INSERT INTO configuracion_sitio (clave, valor, tipo, activo)
+VALUES
+    ('institucion_nombre', 'I.E. Darío Torregroza Pérez', 'string', TRUE),
+    ('institucion_lema', 'Camino a la excelencia', 'string', TRUE),
+    ('direccion', 'Calle 18 # Carrera 27, Ciénaga, Magdalena', 'string', TRUE),
+    ('telefono', '+57 (300) 000 0000', 'string', TRUE),
+    ('email', 'contacto@iedtp.edu.co', 'string', TRUE),
+    ('facebook', 'https://www.facebook.com/iedariotorregroza?locale=es_LA', 'string', TRUE),
+    ('instagram', '', 'string', TRUE),
+    ('youtube', '', 'string', TRUE),
+    ('logo_url', 'imagenes/Logo IEDTP.jpeg', 'string', TRUE),
+    ('mapa_embed', 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d7832.815996496644!2d-74.25793822229005!3d11.007983999999993!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8ef455e138610aa3%3A0xc6aa8d56c04dfaf0!2sInstitucion%20Educativa%20Dario%20Torregroza%20Perez!5e0!3m2!1ses-419!2sco!4v1786024664848!5m2!1ses-419!2sco', 'textarea', TRUE)
+ON CONFLICT (clave) DO UPDATE SET
+    valor = EXCLUDED.valor,
+    tipo = EXCLUDED.tipo,
+    activo = EXCLUDED.activo,
+    fecha_actualizacion = CURRENT_TIMESTAMP;
+
+INSERT INTO oferta_academica (nombre, slug, descripcion, nivel, icono, orden, activo)
+VALUES
+    ('Preescolar', 'preescolar', 'Ambiente seguro y pedagógico para despertar la curiosidad, creatividad y autonomía.', 'preescolar', 'fa-seedling', 1, TRUE),
+    ('Básica Primaria', 'basica-primaria', 'Formación integral con enfoque académico, social y valorativo.', 'primaria', 'fa-book-open-reader', 2, TRUE),
+    ('Básica Secundaria', 'basica-secundaria', 'Desarrollo cognitivo, emocional y académico con mirada crítica e investigativa.', 'secundaria', 'fa-graduation-cap', 3, TRUE)
+ON CONFLICT (slug) DO UPDATE SET
+    nombre = EXCLUDED.nombre,
+    descripcion = EXCLUDED.descripcion,
+    nivel = EXCLUDED.nivel,
+    icono = EXCLUDED.icono,
+    orden = EXCLUDED.orden,
+    activo = EXCLUDED.activo,
+    fecha_actualizacion = CURRENT_TIMESTAMP;
+
+INSERT INTO requisitos_matricula (nivel, titulo, descripcion, orden, activo)
+VALUES
+    ('preescolar', 'Documentos requeridos para matrícula de Preescolar', 'Requisitos básicos para la inscripción y formalización del proceso.', 1, TRUE),
+    ('primaria', 'Documentos requeridos para matrícula de Primaria y Secundaria', 'Requisitos básicos para la inscripción y formalización del proceso.', 2, TRUE)
+ON CONFLICT (nivel) DO UPDATE SET
+    titulo = EXCLUDED.titulo,
+    descripcion = EXCLUDED.descripcion,
+    orden = EXCLUDED.orden,
+    activo = EXCLUDED.activo,
+    fecha_actualizacion = CURRENT_TIMESTAMP;
+
+INSERT INTO requisitos_matricula_item (requisito_id, texto, orden, activo)
+SELECT rm.id, v.texto, v.orden, TRUE
+FROM requisitos_matricula rm
+CROSS JOIN (
+    VALUES
+        ('Registro civil de nacimiento del menor (copia)', 1),
+        ('Fotocopia de la cédula del acudiente.', 2),
+        ('Certificado o constancia de afiliación al FOSYGA/EPS.', 3),
+        ('Constancia del Sisbén.', 4),
+        ('Copia del certificado de vacunas.', 5),
+        ('Recibo de servicios públicos.', 6),
+        ('Carpeta plástica tamaño oficio con gancho.', 7)
+) AS v(texto, orden)
+WHERE rm.nivel = 'preescolar'
+ON CONFLICT (requisito_id, texto) DO NOTHING;
+
+INSERT INTO requisitos_matricula_item (requisito_id, texto, orden, activo)
+SELECT rm.id, v.texto, v.orden, TRUE
+FROM requisitos_matricula rm
+CROSS JOIN (
+    VALUES
+        ('Boletín con informe final del año anterior aprobado.', 1),
+        ('Registro civil o tarjeta de identidad.', 2),
+        ('Fotocopia de la cédula del acudiente.', 3),
+        ('Certificado o constancia de afiliación al FOSYGA/EPS.', 4),
+        ('Constancia del Sisbén.', 5),
+        ('Recibo de servicios públicos.', 6),
+        ('Carpeta plástica tamaño oficio con gancho.', 7)
+) AS v(texto, orden)
+WHERE rm.nivel = 'primaria'
+ON CONFLICT (requisito_id, texto) DO NOTHING;
+
+-- FASE 3: Galería institucional
+INSERT INTO galeria (titulo, descripcion, categoria, imagen_url, orden, activo, destacado)
+VALUES
+    ('Actividad académica en el aula', 'Actividad en el aula de clase', 'academico', 'imagenes/galeria1.jpg', 1, TRUE, TRUE),
+    ('Jornada deportiva estudiantil', 'Evento deportivo institucional', 'deportes', 'imagenes/galeria2.jpg', 2, TRUE, FALSE),
+    ('Presentación cultural institucional', 'Desfile y presentación cultural', 'eventos', 'imagenes/galeria3.jpg', 3, TRUE, FALSE),
+    ('Trabajo en la sala de informática', 'Aprendizaje con tecnología', 'academico', 'imagenes/galeria-4.jpg', 4, TRUE, FALSE),
+    ('Actividad en la cubierta escolar', 'Espacios de aprendizaje institucional', 'academico', 'imagenes/galeria5.jpg', 5, TRUE, FALSE),
+    ('Acto de izada de bandera', 'Reconocimientos y ceremonias', 'cultural', 'imagenes/galeria6.jpg', 6, TRUE, FALSE),
+    ('Presentación cultural', 'Evento cultural escolar', 'cultural', 'imagenes/galeria7.jpg', 7, TRUE, FALSE),
+    ('Torneo de fútbol', 'Competencias deportivas estudiantiles', 'deportes', 'imagenes/galeria8.jpg', 8, TRUE, FALSE),
+    ('Izada de bandera', 'Ceremonia institucional', 'eventos', 'imagenes/galeria9.jpg', 9, TRUE, FALSE),
+    ('Encuentro folclórico y cultural', 'Celebración cultural de la comunidad', 'cultural', 'imagenes/galeria10.jpg', 10, TRUE, FALSE),
+    ('Encuentro deportivo', 'Competencia deportiva entre estudiantes', 'deportes', 'imagenes/galeria11.jpg', 11, TRUE, FALSE),
+    ('Actividad institucional', 'Momento de la vida escolar', 'eventos', 'imagenes/galeria12.jpg', 12, TRUE, FALSE)
+ON CONFLICT (categoria, imagen_url) DO UPDATE SET
+    titulo = EXCLUDED.titulo,
+    descripcion = EXCLUDED.descripcion,
+    orden = EXCLUDED.orden,
+    activo = EXCLUDED.activo,
+    destacado = EXCLUDED.destacado,
+    fecha_actualizacion = CURRENT_TIMESTAMP;
+
+COMMIT;
+
+=== CHATBOT FILES ===
+backend/src/main/java/com/darbot/chatbot/controller/AdminEstadisticasChatbotController.java
+backend/src/main/java/com/darbot/chatbot/controller/CacheController.java
+backend/src/main/java/com/darbot/chatbot/controller/ChatbotAdminController.java
+backend/src/main/java/com/darbot/chatbot/controller/ChatbotController.java
+backend/src/main/java/com/darbot/chatbot/controller/ChatbotKnowledgeAdminController.java
+backend/src/main/java/com/darbot/chatbot/controller/FeedbackController.java
+backend/src/main/java/com/darbot/chatbot/controller/PreguntasSinRespuestaAdminController.java
+backend/src/main/java/com/darbot/chatbot/dto/ChatbotPreguntaRequest.java
+backend/src/main/java/com/darbot/chatbot/dto/ChatbotRespuesta.java
+backend/src/main/java/com/darbot/chatbot/dto/EstadisticasChatbotResponse.java
+backend/src/main/java/com/darbot/chatbot/dto/FeedbackRequest.java
+backend/src/main/java/com/darbot/chatbot/dto/FraseEspecificaResponse.java
+backend/src/main/java/com/darbot/chatbot/dto/IntencionAdminResponse.java
+backend/src/main/java/com/darbot/chatbot/dto/PalabraClaveResponse.java
+backend/src/main/java/com/darbot/chatbot/dto/PreguntaSinRespuestaResponse.java
+backend/src/main/java/com/darbot/chatbot/dto/ResultadoChatbot.java
+backend/src/main/java/com/darbot/chatbot/dto/SinonimoAdminResponse.java
+backend/src/main/java/com/darbot/chatbot/entity/ContextoConversacion.java
+backend/src/main/java/com/darbot/chatbot/entity/Conversacion.java
+backend/src/main/java/com/darbot/chatbot/entity/Correccion.java
+backend/src/main/java/com/darbot/chatbot/entity/Faq.java
+backend/src/main/java/com/darbot/chatbot/entity/FeedbackChatbot.java
+backend/src/main/java/com/darbot/chatbot/entity/FraseEspecifica.java
+backend/src/main/java/com/darbot/chatbot/entity/IndicadorContexto.java
+backend/src/main/java/com/darbot/chatbot/entity/Intencion.java
+backend/src/main/java/com/darbot/chatbot/entity/Mensaje.java
+backend/src/main/java/com/darbot/chatbot/entity/MensajeSistema.java
+backend/src/main/java/com/darbot/chatbot/entity/Negacion.java
+backend/src/main/java/com/darbot/chatbot/entity/PalabraClaveIntencion.java
+backend/src/main/java/com/darbot/chatbot/entity/PatronNegacion.java
+backend/src/main/java/com/darbot/chatbot/entity/PreguntaSinRespuesta.java
+backend/src/main/java/com/darbot/chatbot/entity/RangoFecha.java
+backend/src/main/java/com/darbot/chatbot/entity/Sinonimo.java
+backend/src/main/java/com/darbot/chatbot/handler/ContactoHandler.java
+backend/src/main/java/com/darbot/chatbot/handler/DocumentoHandler.java
+backend/src/main/java/com/darbot/chatbot/handler/EquipoHandler.java
+backend/src/main/java/com/darbot/chatbot/handler/EstadisticaHandler.java
+backend/src/main/java/com/darbot/chatbot/handler/EventoHandler.java
+backend/src/main/java/com/darbot/chatbot/handler/GaleriaHandler.java
+backend/src/main/java/com/darbot/chatbot/handler/HistoriaHandler.java
+backend/src/main/java/com/darbot/chatbot/handler/HorarioHandler.java
+backend/src/main/java/com/darbot/chatbot/handler/InstitucionHandler.java
+backend/src/main/java/com/darbot/chatbot/handler/IntencionHandler.java
+backend/src/main/java/com/darbot/chatbot/handler/MatriculaHandler.java
+backend/src/main/java/com/darbot/chatbot/handler/NoticiaHandler.java
+backend/src/main/java/com/darbot/chatbot/handler/OfertaAcademicaHandler.java
+backend/src/main/java/com/darbot/chatbot/handler/SaludoHandler.java
+backend/src/main/java/com/darbot/chatbot/handler/SedeHandler.java
+backend/src/main/java/com/darbot/chatbot/handler/ServicioHandler.java
+backend/src/main/java/com/darbot/chatbot/handler/ValorHandler.java
+backend/src/main/java/com/darbot/chatbot/repository/ContextoConversacionRepository.java
+backend/src/main/java/com/darbot/chatbot/repository/ConversacionRepository.java
+backend/src/main/java/com/darbot/chatbot/repository/CorreccionRepository.java
+backend/src/main/java/com/darbot/chatbot/repository/FaqRepository.java
+backend/src/main/java/com/darbot/chatbot/repository/FeedbackChatbotRepository.java
+backend/src/main/java/com/darbot/chatbot/repository/FraseEspecificaRepository.java
+backend/src/main/java/com/darbot/chatbot/repository/IndicadorContextoRepository.java
+backend/src/main/java/com/darbot/chatbot/repository/IntencionRepository.java
+backend/src/main/java/com/darbot/chatbot/repository/MensajeRepository.java
+backend/src/main/java/com/darbot/chatbot/repository/MensajeSistemaRepository.java
+backend/src/main/java/com/darbot/chatbot/repository/NegacionRepository.java
+backend/src/main/java/com/darbot/chatbot/repository/PalabraClaveIntencionRepository.java
+backend/src/main/java/com/darbot/chatbot/repository/PatronNegacionRepository.java
+backend/src/main/java/com/darbot/chatbot/repository/PreguntaSinRespuestaRepository.java
+backend/src/main/java/com/darbot/chatbot/repository/RangoFechaRepository.java
+backend/src/main/java/com/darbot/chatbot/repository/SinonimoRepository.java
+backend/src/main/java/com/darbot/chatbot/service/CacheService.java
+backend/src/main/java/com/darbot/chatbot/service/ChatbotService.java
+backend/src/main/java/com/darbot/chatbot/service/ContextoService.java
+backend/src/main/java/com/darbot/chatbot/service/FeedbackService.java
+backend/src/main/java/com/darbot/chatbot/service/IntencionService.java
+backend/src/main/java/com/darbot/chatbot/service/IntentRouterService.java
+backend/src/main/java/com/darbot/chatbot/service/PuntuacionService.java
+backend/src/main/java/com/darbot/chatbot/util/ExtractorDatos.java
+backend/src/main/java/com/darbot/chatbot/util/LenguajeUtil.java
+backend/src/main/java/com/darbot/chatbot/util/NormalizadorTexto.java
+
+=== APPLICATION PROPERTIES ===
+# Nombre de la aplicación
+spring.application.name=darbot
+
+# Configuración de conexión a PostgreSQL
+# Por defecto usa localhost para desarrollo local; en Docker o Kubernetes se puede sobrescribir con variables de entorno.
+spring.datasource.url=${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/darbot_db}
+spring.datasource.username=${SPRING_DATASOURCE_USERNAME:darbot_user}
+spring.datasource.password=${SPRING_DATASOURCE_PASSWORD:darbot123}
+
+spring.jpa.hibernate.ddl-auto=${SPRING_JPA_HIBERNATE_DDL_AUTO:validate}
+spring.jpa.show-sql=${SPRING_JPA_SHOW_SQL:false}
+spring.jpa.properties.hibernate.format_sql=${SPRING_JPA_FORMAT_SQL:false}
+spring.jpa.open-in-view=false
+spring.jpa.database-platform=org.hibernate.dialect.PostgreSQLDialect
+
+server.port=${SERVER_PORT:8080}
+
+# JWT Configuration
+jwt.secret=${JWT_SECRET:change-me-in-production}
+jwt.expiration=86400000
+jwt.issuer=DarBot
+# ==================== FILE UPLOAD ====================
+spring.servlet.multipart.enabled=true
+spring.servlet.multipart.max-file-size=10MB
+spring.servlet.multipart.max-request-size=10MB
+spring.servlet.multipart.file-size-threshold=2KB
+# ==================== RENDER / PRODUCCIÓN ====================
+app.upload.dir=${APP_UPLOAD_DIR:uploads}
+app.cors.allowed-origins=${APP_CORS_ALLOWED_ORIGINS:http://localhost:5173,http://localhost:5174,http://127.0.0.1:5173,http://localhost:3000,http://localhost:8000,http://127.0.0.1:8000,http://localhost:5500,http://127.0.0.1:5500,http://localhost:8080}
+
+=== APPLICATION YML ===

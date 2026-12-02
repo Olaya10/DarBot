@@ -20,7 +20,14 @@ public class UserResponse {
 
     public static UserResponse from(Usuario usuario) {
         String nombreCompleto = usuario.getNombre() + " " + usuario.getApellido();
-        String rol = usuario.getRoles().stream().findFirst().map(r -> r.getNombre()).orElse(null);
+        String rol = usuario.getRoles().stream()
+                .map(r -> r.getNombre())
+                .filter("ADMIN"::equals)
+                .findFirst()
+                .orElseGet(() -> usuario.getRoles().stream()
+                        .map(r -> r.getNombre())
+                        .findFirst()
+                        .orElse(null));
         return UserResponse.builder()
                 .id(usuario.getId())
                 .username(usuario.getUsername())
