@@ -132,13 +132,16 @@ function inicializarNavbarScroll() {
   if (!navbar) return;
 
   const heroHeight = heroSection ? heroSection.offsetHeight : 300;
-  window.addEventListener('scroll', () => {
+  const actualizarNavbar = () => {
     if (window.scrollY > (heroHeight - 80)) {
-      navbar.classList.add('navbar-scrolled');
+      navbar.classList.add('scrolled');
     } else {
-      navbar.classList.remove('navbar-scrolled');
+      navbar.classList.remove('scrolled');
     }
-  });
+  };
+
+  actualizarNavbar();
+  window.addEventListener('scroll', actualizarNavbar, { passive: true });
 }
 
 function inicializarContadores() {

@@ -1867,7 +1867,7 @@ async function verificarEstadoSistema() {
             try {
               await apiFetch('/admin/contenidos/noticias', {
                 method: 'POST',
-                body: JSON.stringify({ titulo, contenido, resumen, estado: 'publicado' })
+                body: JSON.stringify({ titulo, contenido, resumen, estado: 'PUBLICADA' })
               });
               closeModal(overlay);
               showToast('Noticia creada');

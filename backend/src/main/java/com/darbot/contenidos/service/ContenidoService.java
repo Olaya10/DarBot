@@ -9,6 +9,7 @@ import com.darbot.contenidos.entity.Noticia;
 import com.darbot.contenidos.repository.DocumentoRepository;
 import com.darbot.contenidos.repository.EventoRepository;
 import com.darbot.contenidos.repository.NoticiaRepository;
+import com.darbot.common.exception.BadRequestException;
 import com.darbot.common.exception.ResourceNotFoundException;
 import com.darbot.common.service.FileStorageService;
 import org.springframework.web.multipart.MultipartFile;
@@ -37,7 +38,18 @@ public class ContenidoService {
     }
 
     public List<Noticia> obtenerNoticiasPublicadas() {
-        return noticiaRepository.findByEstadoOrderByFechaPublicacionDesc("PUBLICADA");
+        return noticiaRepository.findAll().stream()
+                .filter(noticia -> {
+                    String estado = noticia.getEstado();
+                    if (estado == null) return false;
+                    String normalizado = estado.trim().toUpperCase(java.util.Locale.ROOT);
+                    return "PUBLICADA".equals(normalizado) || "PUBLICADO".equals(normalizado);
+                })
+                .sorted(java.util.Comparator.comparing(
+                        Noticia::getFechaPublicacion,
+                        java.util.Comparator.nullsLast(java.util.Comparator.reverseOrder())
+                ))
+                .toList();
     }
 
     public Noticia obtenerNoticiaPorId(Long id) {
@@ -76,7 +88,17 @@ public class ContenidoService {
         if (request.resumen() != null) entity.setResumen(request.resumen());
         if (request.contenido() != null) entity.setContenido(request.contenido());
         if (request.imagenUrl() != null) entity.setImagenUrl(request.imagenUrl());
-        if (request.estado() != null) entity.setEstado(request.estado());
+        if (request.estado() != null) {
+            String estado = request.estado().trim().toUpperCase(java.util.Locale.ROOT);
+            if ("PUBLICADO".equals(estado)) estado = "PUBLICADA";
+            if (!"PUBLICADA".equals(estado) && !"BORRADOR".equals(estado)) {
+                throw new BadRequestException("El estado de la noticia debe ser PUBLICADA o BORRADOR");
+            }
+            entity.setEstado(estado);
+            if ("PUBLICADA".equals(estado) && entity.getFechaPublicacion() == null) {
+                entity.setFechaPublicacion(LocalDateTime.now());
+            }
+        }
     }
 
     // ==================== EVENTOS ====================

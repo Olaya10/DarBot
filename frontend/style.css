@@ -218,10 +218,16 @@ select:focus-visible {
 }
 
 .navbar-ie.scrolled {
-  background: rgba(255, 255, 255, 0.97);
-  backdrop-filter: blur(6px);
-  box-shadow: 0 6px 24px rgba(32, 26, 26, 0.08);
+  background: #ffffff;
+  backdrop-filter: none;
+  box-shadow: 0 6px 24px rgba(32, 26, 26, 0.14);
   padding: 8px 0;
+}
+
+.navbar-ie:not(.scrolled):not(.navbar-paginas) {
+  background: linear-gradient(90deg, rgba(32, 10, 14, 0.92), rgba(95, 13, 29, 0.82));
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 18px rgba(32, 26, 26, 0.18);
 }
 
 .navbar-ie .navbar-brand {
@@ -259,6 +265,15 @@ select:focus-visible {
   color: #fff;
 }
 
+.navbar-ie.scrolled .marca-nombre,
+.navbar-ie.scrolled .navbar-brand span.marca-nombre {
+  color: var(--carbon) !important;
+}
+
+.navbar-ie.scrolled .marca-lema {
+  color: var(--rojo-ie) !important;
+}
+
 .navbar-ie .nav-link {
   font-weight: 600;
   font-size: 0.92rem;
@@ -268,6 +283,16 @@ select:focus-visible {
   padding: 8px 4px !important;
 }
 .navbar-ie:not(.scrolled) .nav-link { color: #fff !important; }
+
+.navbar-ie.scrolled .nav-link:not(.nav-cta):not(.nav-acceso-inst) {
+  color: var(--carbon) !important;
+}
+
+.navbar-ie.scrolled .nav-acceso-inst {
+  color: var(--rojo-ie) !important;
+  background: rgba(200, 16, 46, 0.08);
+  border-color: rgba(200, 16, 46, 0.4);
+}
 
 .navbar-ie .nav-link::after {
   content: "";
@@ -337,9 +362,7 @@ select:focus-visible {
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
 }
 
-/* ---------- Toggler (hamburguesa) — SIEMPRE visible ---------- */
-.navbar-toggler {
-  /* ---------- Toggler (hamburguesa) ---------- */
+/* ---------- Toggler (hamburguesa) ---------- */
 .navbar-toggler {
   display: inline-flex;
   align-items: center;
@@ -377,12 +400,10 @@ select:focus-visible {
   filter: none;
 }
 
-/* ⚠️ CRÍTICO: ocultar el toggler en desktop (≥992px) */
 @media (min-width: 992px) {
   .navbar-toggler {
     display: none !important;
   }
-}
 }
 
 /* Variante navbar transparente (hero): borde blanco, fondo oscuro */
